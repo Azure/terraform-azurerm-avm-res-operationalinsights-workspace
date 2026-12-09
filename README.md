@@ -410,6 +410,14 @@ Type: `number`
 
 Default: `null`
 
+### <a name="input_log_analytics_workspace_shared_keys_retrieval_enabled"></a> [log\_analytics\_workspace\_shared\_keys\_retrieval\_enabled](#input\_log\_analytics\_workspace\_shared\_keys\_retrieval\_enabled)
+
+Description: (Optional) Set to `false` to skip reading shared keys from `Microsoft.OperationalInsights/workspaces/sharedKeys/action`, so shared keys are not retrieved or stored in Terraform state. Defaults to `true`.
+
+Type: `bool`
+
+Default: `true`
+
 ### <a name="input_log_analytics_workspace_sku"></a> [log\_analytics\_workspace\_sku](#input\_log\_analytics\_workspace\_sku)
 
 Description: (Optional) Specifies the SKU of the Log Analytics Workspace. Possible values are `Free`, `PerNode`, `Premium`, `Standard`, `Standalone`, `Unlimited`, `CapacityReservation`, and `PerGB2018` (new SKU as of `2018-04-03`). Defaults to `PerGB2018`.
@@ -861,7 +869,8 @@ Description: A map of the private endpoints created, with the attribute names of
 ### <a name="output_resource"></a> [resource](#output\_resource)
 
 Description: The Log Analytics Workspace, with the attribute names of the `azurerm_log_analytics_workspace` resource that earlier versions of this module returned, so that existing references keep working. Prefer `resource_id` and `name`.
-`primary_shared_key` and `secondary_shared_key` are read when the workspace is created, and when it is upgraded from version 0.5.x or earlier.  
+`primary_shared_key` and `secondary_shared_key` are read when the workspace is created, and when it is upgraded from version 0.5.x or earlier, if `log_analytics_workspace_shared_keys_retrieval_enabled` is `true`.  
+When `log_analytics_workspace_shared_keys_retrieval_enabled` is `false`, those values are `null`.  
 Examples:
 - module.log\_analytics.resource.id
 - module.log\_analytics.resource.name

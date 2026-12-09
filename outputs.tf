@@ -61,7 +61,8 @@ output "private_endpoints" {
 output "resource" {
   description = <<-EOT
   The Log Analytics Workspace, with the attribute names of the `azurerm_log_analytics_workspace` resource that earlier versions of this module returned, so that existing references keep working. Prefer `resource_id` and `name`.
-  `primary_shared_key` and `secondary_shared_key` are read when the workspace is created, and when it is upgraded from version 0.5.x or earlier.
+  `primary_shared_key` and `secondary_shared_key` are read when the workspace is created, and when it is upgraded from version 0.5.x or earlier, if `log_analytics_workspace_shared_keys_retrieval_enabled` is `true`.
+  When `log_analytics_workspace_shared_keys_retrieval_enabled` is `false`, those values are `null`.
   Examples:
   - module.log_analytics.resource.id
   - module.log_analytics.resource.name
@@ -81,11 +82,11 @@ output "resource" {
     local_authentication_enabled            = try(azapi_resource.this.output.features.disableLocalAuth, null) != true
     location                                = azapi_resource.this.location
     name                                    = azapi_resource.this.name
-    primary_shared_key                      = try(data.azapi_resource_action.shared_keys[0].sensitive_output.primarySharedKey, azapi_resource_action.shared_keys.sensitive_output.primarySharedKey, null)
+    primary_shared_key                      = try(data.azapi_resource_action.shared_keys[0].sensitive_output.primarySharedKey, azapi_resource_action.shared_keys[0].sensitive_output.primarySharedKey, null)
     reservation_capacity_in_gb_per_day      = try(azapi_resource.this.output.sku.capacityReservationLevel, null)
     resource_group_name                     = local.resource_group_name
     retention_in_days                       = try(azapi_resource.this.output.retention_in_days, null)
-    secondary_shared_key                    = try(data.azapi_resource_action.shared_keys[0].sensitive_output.secondarySharedKey, azapi_resource_action.shared_keys.sensitive_output.secondarySharedKey, null)
+    secondary_shared_key                    = try(data.azapi_resource_action.shared_keys[0].sensitive_output.secondarySharedKey, azapi_resource_action.shared_keys[0].sensitive_output.secondarySharedKey, null)
     sku                                     = try(azapi_resource.this.output.sku.name, null)
     tags                                    = azapi_resource.this.tags == null ? tomap({}) : azapi_resource.this.tags
     workspace_id                            = local.workspace_exists ? data.azapi_resource.workspace.output.customer_id : try(azapi_resource.this.output.customer_id, null)

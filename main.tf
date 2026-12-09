@@ -69,6 +69,8 @@ data "azapi_resource" "workspace" {
 # created, or upgraded from an earlier version of this module, and not on later plans: reading them is a POST,
 # which a `ReadOnly` lock blocks. The lock is created after them.
 resource "azapi_resource_action" "shared_keys" {
+  count = var.log_analytics_workspace_shared_keys_retrieval_enabled ? 1 : 0
+
   action                           = "sharedKeys"
   method                           = "POST"
   resource_id                      = azapi_resource.this.id
@@ -97,7 +99,7 @@ resource "azapi_resource_action" "shared_keys" {
 # While upgrading from an earlier version, the shared keys are also read during plan, so that they are known and
 # resources that use them are not changed.
 data "azapi_resource_action" "shared_keys" {
-  count = var.avm_managed_migration_enabled ? 1 : 0
+  count = var.log_analytics_workspace_shared_keys_retrieval_enabled && var.avm_managed_migration_enabled ? 1 : 0
 
   action                           = "sharedKeys"
   method                           = "POST"
