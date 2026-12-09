@@ -50,6 +50,13 @@ moved {
   to   = azapi_resource.amplscope_lock
 }
 
+# In v0.8.0 the shared-keys action became conditional, so preserve existing state as
+# its address changes from a singleton resource to index [0].
+moved {
+  from = azapi_resource_action.shared_keys
+  to   = azapi_resource_action.shared_keys[0]
+}
+
 # The public network access settings, including `SecuredByPerimeter`, are now part of the workspace.
 removed {
   from = azapi_update_resource.this
