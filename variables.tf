@@ -235,6 +235,13 @@ variable "log_analytics_workspace_retention_in_days" {
   description = "(Optional) The workspace data retention in days. Possible values are either 7 (Free Tier only) or range between 30 and 730."
 }
 
+variable "log_analytics_workspace_shared_keys_retrieval_enabled" {
+  type        = bool
+  default     = true
+  description = "(Optional) Set to `false` to skip reading shared keys from `Microsoft.OperationalInsights/workspaces/sharedKeys/action`, so shared keys are not retrieved or stored in Terraform state. Defaults to `true`."
+  nullable    = false
+}
+
 variable "log_analytics_workspace_sku" {
   type        = string
   default     = null
