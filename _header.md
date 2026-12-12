@@ -51,7 +51,7 @@ Other changes:
 - The `resource` output keeps the attribute names of the `azurerm_log_analytics_workspace` resource, and the `private_endpoints` output those of the `azurerm_private_endpoint` resource. The new `name` output returns the workspace name.
 - Role names are matched, ignoring case, against the role definitions that can be assigned in the resource group, and an unknown name fails during plan.
 - Changing the SKU updates the workspace in place. The AzureRM provider recreated the workspace for most SKU changes.
-- The shared keys are read when the workspace is created, rather than on every refresh, because a `ReadOnly` lock blocks reading them. Keys regenerated outside Terraform are not picked up until you run `terraform apply -replace='module.<module-name>.azapi_resource_action.shared_keys'`.
+- The shared keys are read when the workspace is created, rather than on every refresh, because a `ReadOnly` lock blocks reading them. Keys regenerated outside Terraform are not picked up until you run `terraform apply -replace='module.<module-name>.azapi_resource_action.shared_keys[0]'`.
 - The linked service of a dedicated cluster now gets the module's `tags`.
 - Locks on the workspace, private endpoints, Monitor Private Link Scopes and query packs are removed 30 seconds before the resources they protect, because Azure keeps enforcing a deleted lock for a few seconds.
 
