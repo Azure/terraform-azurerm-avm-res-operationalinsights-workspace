@@ -137,6 +137,8 @@ resource "azapi_resource" "amplscope_scoped_service" {
 }
 
 resource "time_sleep" "wait_for_ampls_update" {
+  count = length(var.monitor_private_link_scope) > 0 ? 1 : 0
+
   create_duration  = "30s"
   destroy_duration = "30s"
 
