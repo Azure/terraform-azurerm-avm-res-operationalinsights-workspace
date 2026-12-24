@@ -66,7 +66,7 @@ The following requirements are needed by this module:
 
 - <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) (>= 1.16, < 2.0)
 
-- <a name="requirement_azapi"></a> [azapi](#requirement\_azapi) (~> 2.12)
+- <a name="requirement_azapi"></a> [azapi](#requirement\_azapi) (~> 2.14)
 
 - <a name="requirement_time"></a> [time](#requirement\_time) (~> 0.13)
 
@@ -753,7 +753,7 @@ object({
     insights_diagnostic_settings                              = optional(string, "Microsoft.Insights/diagnosticSettings@2021-05-01-preview")
     insights_private_link_scopes                              = optional(string, "microsoft.insights/privateLinkScopes@2021-07-01-preview")
     insights_private_link_scopes_scoped_resources             = optional(string, "Microsoft.Insights/privateLinkScopes/scopedResources@2021-07-01-preview")
-    network_network_security_perimeters_resource_associations = optional(string, "Microsoft.Network/networkSecurityPerimeters/resourceAssociations@2023-08-01-preview")
+    network_network_security_perimeters_resource_associations = optional(string, "Microsoft.Network/networkSecurityPerimeters/resourceAssociations@2026-03-01")
     network_private_endpoints                                 = optional(string, "Microsoft.Network/privateEndpoints@2025-01-01")
     network_private_endpoints_private_dns_zone_groups         = optional(string, "Microsoft.Network/privateEndpoints/privateDnsZoneGroups@2025-01-01")
     operationalinsights_workspaces                            = optional(string, "Microsoft.OperationalInsights/workspaces@2023-09-01")
@@ -823,7 +823,7 @@ Default: `{}`
 
 ### <a name="input_tags"></a> [tags](#input\_tags)
 
-Description: (Optional) Tags of the resource and its Network Security Perimeter association.
+Description: (Optional) Tags of the resource.
 
 Type: `map(string)`
 
