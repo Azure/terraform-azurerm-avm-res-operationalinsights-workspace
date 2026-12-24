@@ -388,7 +388,7 @@ Default: `{}`
 
 ### <a name="input_log_analytics_workspace_local_authentication_enabled"></a> [log\_analytics\_workspace\_local\_authentication\_enabled](#input\_log\_analytics\_workspace\_local\_authentication\_enabled)
 
-Description: (Optional) Specifies if the log Analytics workspace should enforce authentication using Azure AD. Defaults to `true`.
+Description: (Optional) Specifies if the Log Analytics workspace allows local authentication with its shared keys, in addition to Microsoft Entra ID. Set to `false` to require Microsoft Entra ID. Defaults to `true`.
 
 Type: `bool`
 
