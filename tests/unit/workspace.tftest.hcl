@@ -64,7 +64,7 @@ run "workspace_defaults_match_earlier_versions" {
   }
 
   assert {
-    condition     = azapi_resource.this.parent_id == "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/test-rg" && azapi_resource.this.type == "Microsoft.OperationalInsights/workspaces@2023-09-01" && length(azapi_resource.this.tags) == 0
+    condition     = azapi_resource.this.parent_id == "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/test-rg" && azapi_resource.this.type == "Microsoft.OperationalInsights/workspaces@2026-03-01" && length(azapi_resource.this.tags) == 0
     error_message = "The workspace must be created in the named resource group with the default API version and no tags."
   }
   assert {
