@@ -49,7 +49,7 @@ run "association_omitted_by_default" {
   }
 }
 
-run "association_inherits_null_tags" {
+run "association_without_tags" {
   command = apply
 
   providers = {
@@ -76,7 +76,7 @@ run "association_inherits_null_tags" {
   }
 }
 
-run "association_inherits_empty_tags" {
+run "association_with_empty_tags" {
   command = apply
 
   providers = {
@@ -104,7 +104,7 @@ run "association_inherits_empty_tags" {
   }
 }
 
-run "association_inherits_consumer_tags" {
+run "association_does_not_receive_consumer_tags" {
   command = apply
 
   providers = {
@@ -125,8 +125,8 @@ run "association_inherits_consumer_tags" {
   }
 
   assert {
-    condition     = azapi_resource.nsp_association[0].tags == tomap(var.tags) && azapi_resource.this.tags == tomap(var.tags)
-    error_message = "The association and workspace must receive the complete, unchanged consumer tags."
+    condition     = azapi_resource.this.tags == tomap(var.tags) && try(length(azapi_resource.nsp_association[0].tags), 0) == 0
+    error_message = "The workspace must receive the complete, unchanged consumer tags, and the association none, because its API does not support tags."
   }
 
   assert {
@@ -134,11 +134,11 @@ run "association_inherits_consumer_tags" {
       length(azapi_resource.nsp_association) == 1 &&
       azapi_resource.nsp_association[0].name == "nsp-assoc-test-workspace" &&
       azapi_resource.nsp_association[0].parent_id == var.network_security_perimeter_association.resource_id &&
-      azapi_resource.nsp_association[0].type == "Microsoft.Network/networkSecurityPerimeters/resourceAssociations@2023-08-01-preview" &&
+      azapi_resource.nsp_association[0].type == "Microsoft.Network/networkSecurityPerimeters/resourceAssociations@2026-03-01" &&
       azapi_resource.nsp_association[0].body.properties.privateLinkResource.id == azapi_resource.this.id &&
       azapi_resource.nsp_association[0].body.properties.profile.id == "${var.network_security_perimeter_association.resource_id}/profiles/test-profile"
     )
-    error_message = "Tag propagation must preserve the association address, name, parent, API version and resource/profile bindings."
+    error_message = "Consumer tags must not change the association address, name, parent, API version and resource/profile bindings."
   }
 }
 
@@ -164,7 +164,7 @@ run "association_preserves_explicit_access_mode" {
 
   assert {
     condition = (
-      azapi_resource.nsp_association[0].tags == tomap(var.tags) &&
+      try(length(azapi_resource.nsp_association[0].tags), 0) == 0 &&
       azapi_resource.nsp_association[0].body.properties.accessMode == "Enforced" &&
       azapi_resource.nsp_association[0].body.properties.profile.id == "${var.network_security_perimeter_association.resource_id}/profiles/enforced-profile"
     )
