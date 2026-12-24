@@ -220,7 +220,7 @@ variable "log_analytics_workspace_linked_storage_accounts" {
 variable "log_analytics_workspace_local_authentication_enabled" {
   type        = bool
   default     = true
-  description = "(Optional) Specifies if the log Analytics workspace should enforce authentication using Azure AD. Defaults to `true`."
+  description = "(Optional) Specifies if the Log Analytics workspace allows local authentication with its shared keys, in addition to Microsoft Entra ID. Set to `false` to require Microsoft Entra ID. Defaults to `true`."
 }
 
 variable "log_analytics_workspace_reservation_capacity_in_gb_per_day" {
