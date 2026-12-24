@@ -57,6 +57,12 @@ moved {
   to   = azapi_resource_action.shared_keys[0]
 }
 
+# The pause after a new private link scope's scoped service is now created only together with the scope.
+moved {
+  from = time_sleep.wait_for_ampls_update
+  to   = time_sleep.wait_for_ampls_update[0]
+}
+
 # The public network access settings, including `SecuredByPerimeter`, are now part of the workspace.
 removed {
   from = azapi_update_resource.this

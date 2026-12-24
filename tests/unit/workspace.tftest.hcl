@@ -97,6 +97,20 @@ run "workspace_defaults_match_earlier_versions" {
   }
 }
 
+run "no_pause_without_a_private_link_scope" {
+  command = apply
+  providers = {
+    azapi  = azapi.mocked
+    random = random.mocked
+    time   = time.mocked
+  }
+
+  assert {
+    condition     = length(time_sleep.wait_for_ampls_update) == 0
+    error_message = "The pause for a new private link scope must not be created without one."
+  }
+}
+
 run "shared_keys_are_read_during_plan_while_migrating" {
   command = apply
   providers = {
@@ -324,6 +338,10 @@ run "linked_resources_and_private_link_scope" {
   assert {
     condition     = azapi_resource.amplscope_scoped_service["scope"].name == "law_pl_service" && azapi_resource.amplscope_scoped_service["scope"].parent_id == "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/test-rg/providers/Microsoft.Insights/privateLinkScopes/law_pl_scope" && azapi_resource.amplscope_scoped_service["scope"].body.properties.linkedResourceId == azapi_resource.this.id
     error_message = "The scoped service must keep the resource ID that earlier versions gave it."
+  }
+  assert {
+    condition     = length(time_sleep.wait_for_ampls_update) == 1
+    error_message = "A new private link scope must keep its pause after the scoped service."
   }
   assert {
     condition     = azapi_resource.amplscope_lock["scope"].name == "law_pl_scope-lock" && azapi_resource.amplscope_lock["scope"].body.properties == { level = "CanNotDelete", notes = "" } && length(time_sleep.amplscope_lock_removal) == 1
