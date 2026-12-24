@@ -20,8 +20,8 @@ DESCRIPTION
 variable "resource_types" {
   type = object({
     authorization_locks                     = optional(string, "Microsoft.Authorization/locks@2020-05-01")
-    operationalinsights_query_packs         = optional(string, "Microsoft.OperationalInsights/queryPacks@2019-09-01")
-    operationalinsights_query_packs_queries = optional(string, "Microsoft.OperationalInsights/queryPacks/queries@2019-09-01")
+    operationalinsights_query_packs         = optional(string, "Microsoft.OperationalInsights/queryPacks@2026-03-01")
+    operationalinsights_query_packs_queries = optional(string, "Microsoft.OperationalInsights/queryPacks/queries@2026-03-01")
   })
   default     = {}
   description = <<DESCRIPTION
